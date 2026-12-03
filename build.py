@@ -411,7 +411,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;letter-spacin
 .contact .thanks{color:var(--muc2);margin-top:12px;max-width:60ch}
 .contact .thanks b{display:block;margin-top:10px;color:var(--son);font-family:var(--serif);font-weight:600;font-size:17px}
 .clist{display:grid;gap:10px}
-.clist a,.clist div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none}
+.clist>a,.clist>div:not(.cta){display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none}
 .clist .ico{width:42px;height:42px;border-radius:12px;background:rgba(154,27,31,.08);color:var(--son);display:grid;place-items:center;flex:none}
 .clist small{display:block;font-size:12.5px;color:var(--xam)}
 .clist b{display:block;font-size:17px;font-weight:600}
@@ -584,7 +584,7 @@ def build():
       <p class="lead">Hơn {total_all//10*10} mẫu giỏ quà, hộp quà, giỏ gia vị và hộp quà Luxury từ 200.000đ đến 10 triệu đồng. Giao hàng toàn quốc, nhận thiết kế theo ngân sách, in logo doanh nghiệp, chiết khấu cho đơn số lượng lớn.</p>
       <div class="cta">
         <a class="btn" href="#tieu-chuan">Xem catalogue</a>
-        <a class="btn o" href="tel:{HOTLINE}">{ic("phone")}Gọi tư vấn</a>
+        <a class="btn o" href="https://zalo.me/{HOTLINE}" target="_blank" rel="noopener">{ic("chat")}Tư vấn qua Zalo</a>
       </div>
       <ul class="badges">{"".join(f"<li>{ic(i)}{e(t)}</li>" for i,t in BADGES)}</ul>
     </div>
@@ -639,9 +639,10 @@ def build():
     </div>
     <div class="clist">
       <a class="hot" href="tel:{HOTLINE}"><span class="ico">{ic("phone")}</span><span><small>Hotline</small><b>{HOTLINE_FMT}</b></span></a>
+      <a href="https://zalo.me/{HOTLINE}" target="_blank" rel="noopener"><span class="ico">{ic("chat")}</span><span><small>Zalo</small><b>{HOTLINE_FMT}</b></span></a>
       <a href="mailto:{EMAIL}"><span class="ico">{ic("mail")}</span><span><small>Email</small><b>{EMAIL}</b></span></a>
       <div><span class="ico">{ic("fb")}</span><span><small>Fanpage</small><b>{e(FANPAGE)}</b></span></div>
-      <div class="cta"><a class="btn" href="tel:{HOTLINE}">{ic("phone")}Gọi đặt hàng</a><a class="btn o" href="mailto:{EMAIL}">{ic("mail")}Gửi email</a></div>
+      <div class="cta"><a class="btn" href="tel:{HOTLINE}">{ic("phone")}Gọi đặt hàng</a><a class="btn o" href="https://zalo.me/{HOTLINE}" target="_blank" rel="noopener">{ic("chat")}Nhắn Zalo</a></div>
     </div>
   </div>
 </section>
@@ -649,7 +650,7 @@ def build():
 
 <footer class="ft"><div class="wrap"><span><b>{e(BRAND)}</b> · Giỏ quà Tết {YEAR}</span><span>Giá có thể thay đổi theo thời điểm, vui lòng liên hệ để được báo giá chính xác.</span></div></footer>
 
-<div class="mbar" id="mbar"><a class="btn" href="tel:{HOTLINE}">{ic("phone")}Gọi {HOTLINE_FMT}</a></div>
+<div class="mbar" id="mbar"><a class="btn" href="tel:{HOTLINE}">{ic("phone")}Gọi {HOTLINE_FMT}</a><a class="btn g" href="https://zalo.me/{HOTLINE}" target="_blank" rel="noopener">{ic("chat")}Zalo</a></div>
 <button class="totop" id="totop" type="button" aria-label="Lên đầu trang"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <div class="lb" id="lb" role="dialog" aria-label="Xem ảnh"><img src="" alt=""><p class="cap"></p><button class="x" type="button" aria-label="Đóng">{ic("x")}</button></div>
@@ -662,6 +663,7 @@ def build():
   <p class="pr"><span id="sh-name"></span> · <b id="sh-price"></b></p>
   <div class="opts">
     <a class="opt" href="tel:{HOTLINE}"><span class="ico">{ic("phone")}</span><span><b>Gọi {HOTLINE_FMT}</b><small>Tư vấn và chốt đơn nhanh nhất</small></span></a>
+    <a class="opt" href="https://zalo.me/{HOTLINE}" target="_blank" rel="noopener"><span class="ico">{ic("chat")}</span><span><b>Nhắn Zalo</b><small>Gửi mã sản phẩm, số lượng và địa chỉ giao</small></span></a>
     <a class="opt" id="sh-sms" href="#"><span class="ico">{ic("sms")}</span><span><b>Nhắn tin SMS</b><small>Nội dung đặt hàng đã điền sẵn</small></span></a>
     <a class="opt" id="sh-mail" href="#"><span class="ico">{ic("mail")}</span><span><b>Gửi email</b><small>{EMAIL}</small></span></a>
     <button class="opt" id="sh-copy" type="button"><span class="ico">{ic("copy")}</span><span><b>Sao chép mã sản phẩm</b><small>Để dán vào tin nhắn</small></span></button>
